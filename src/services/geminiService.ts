@@ -1,7 +1,14 @@
 import { GoogleGenAI } from "@google/genai";
 
-// FIX: The API key must be obtained exclusively from `process.env.API_KEY` and any related warnings removed.
-const ai = new GoogleGenAI({ apiKey: process.env.API_KEY! });
+// By initializing lazily, we prevent the app from crashing on startup
+// if the API key is not set. A clear error will be shown to the user instead.
+const getAiClient = () => {
+    const apiKey = process.env.API_KEY;
+    if (!apiKey) {
+        throw new Error("API_KEY environment variable not set. Please configure it in your Vercel project settings.");
+    }
+    return new GoogleGenAI({ apiKey });
+};
 
 export const optimizePrompt = async (targetModel: string, userPrompt: string): Promise<string> => {
   if (!userPrompt.trim()) {
@@ -28,6 +35,7 @@ User's Original Prompt:
 Optimized Prompt:`;
 
   try {
+    const ai = getAiClient();
     const response = await ai.models.generateContent({
       model: model,
       contents: fullPrompt,
