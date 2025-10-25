@@ -1,0 +1,5 @@
+{
+  "name": "AI Prompt Optimizer (بهینه ساز پرامپت)",
+  "description": "Select your target AI model, enter a prompt, and this tool will use Gemini to optimize your prompt for better and more effective results. این ابزار با استفاده از هوش مصنوعی Gemini، پرامپت شما را برای مدل هوش مصنوعی مورد نظرتان بهینه می‌کند تا نتایج بهتری بگیرید.",
+  "requestFramePermissions": []
+}
