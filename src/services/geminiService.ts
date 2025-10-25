@@ -5,7 +5,7 @@ import { GoogleGenAI } from "@google/genai";
 const getAiClient = () => {
     const apiKey = process.env.API_KEY;
     if (!apiKey) {
-        throw new Error("API_KEY environment variable not set. Please configure it in your Vercel project settings.");
+        throw new Error("API_KEY environment variable not set. Please ensure you have a .env file in the root of your project with API_KEY='your_key_here'.");
     }
     return new GoogleGenAI({ apiKey });
 };

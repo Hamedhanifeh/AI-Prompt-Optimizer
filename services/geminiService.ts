@@ -1,14 +1,14 @@
-
 import { GoogleGenAI } from "@google/genai";
 
-// This is a placeholder for the API key. In a real environment, this should be handled securely.
-const API_KEY = process.env.API_KEY;
-
-if (!API_KEY) {
-  console.warn("API_KEY environment variable not set. Using a placeholder.");
-}
-
-const ai = new GoogleGenAI({ apiKey: API_KEY! });
+// By initializing lazily, we prevent the app from crashing on startup
+// if the API key is not set. A clear error will be shown to the user instead.
+const getAiClient = () => {
+    const apiKey = process.env.API_KEY;
+    if (!apiKey) {
+        throw new Error("API_KEY environment variable not set. Please ensure you have a .env file in the root of your project with API_KEY='your_key_here'.");
+    }
+    return new GoogleGenAI({ apiKey });
+};
 
 export const optimizePrompt = async (targetModel: string, userPrompt: string): Promise<string> => {
   if (!userPrompt.trim()) {
@@ -35,6 +35,7 @@ User's Original Prompt:
 Optimized Prompt:`;
 
   try {
+    const ai = getAiClient();
     const response = await ai.models.generateContent({
       model: model,
       contents: fullPrompt,
