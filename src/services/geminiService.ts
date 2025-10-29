@@ -5,7 +5,7 @@ import { GoogleGenAI } from "@google/genai";
 const getAiClient = () => {
     const apiKey = process.env.API_KEY;
     if (!apiKey) {
-        throw new Error("API_KEY environment variable not set. Please ensure you have a .env file in the root of your project with API_KEY='your_key_here'.");
+        throw new Error("API Key not found. Please select an API key from the 'API key' menu in the tool's settings.");
     }
     return new GoogleGenAI({ apiKey });
 };
