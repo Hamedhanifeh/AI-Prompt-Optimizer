@@ -5,7 +5,7 @@ import { GoogleGenAI } from "@google/genai";
 const getAiClient = () => {
     const apiKey = process.env.API_KEY;
     if (!apiKey) {
-        throw new Error("API Key not found. Please select an API key from the 'API key' menu in the tool's settings.");
+        throw new Error("Google Gemini API Key not found. Please set the API_KEY environment variable. On services like Vercel or Netlify, you should set this in the project settings. For local development, you can create a .env file. (کلید API گوگل Gemini یافت نشد. لطفاً متغیر محیطی API_KEY را تنظیم کنید. در سرویس‌هایی مانند Vercel، آن را در تنظیمات پروژه قرار دهید و برای اجرای محلی، یک فایل .env بسازید)");
     }
     return new GoogleGenAI({ apiKey });
 };
